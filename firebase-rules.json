@@ -1,0 +1,52 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "inbox": {
+      ".read": "auth.token.email === 'director.bfmacademy@gmail.com'",
+      ".write": "auth.token.email === 'director.bfmacademy@gmail.com'",
+      "$uid": {
+        ".read": "auth.uid === $uid",
+        ".write": "auth.uid === $uid"
+      }
+    },
+    "outbox": {
+      ".read": "auth.token.email === 'director.bfmacademy@gmail.com'",
+      ".write": "auth.token.email === 'director.bfmacademy@gmail.com'",
+      "$uid": {
+        ".read": "auth.uid === $uid"
+      }
+    },
+    "state": {
+      "$uid": {
+        ".read": "auth.uid === $uid",
+        ".write": "auth.uid === $uid"
+      }
+    },
+    "pub": {
+      ".read": true,
+      ".write": "auth.token.email === 'director.bfmacademy@gmail.com'"
+    },
+    "cert": {
+      ".read": "auth.token.email === 'director.bfmacademy@gmail.com'",
+      "$id": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((auth.token.email === 'director.bfmacademy@gmail.com') || ((!data.exists() || data.child('u').val() === auth.uid) && newData.child('u').val() === auth.uid))"
+      }
+    },
+    "certok": {
+      ".read": "auth.token.email === 'director.bfmacademy@gmail.com'",
+      ".write": "auth.token.email === 'director.bfmacademy@gmail.com'",
+      "$id": {
+        ".read": "auth != null"
+      },
+    "mail": {
+      ".read": "auth.token.email === 'director.bfmacademy@gmail.com'",
+      ".write": "auth.token.email === 'director.bfmacademy@gmail.com'",
+      "$id": {
+        ".validate": "newData.hasChildren(['to','subject','text']) && newData.child('to').isString() && newData.child('to').val().length < 255 && newData.child('subject').isString() && newData.child('subject').val().length <= 150 && newData.child('text').isString() && newData.child('text').val().length <= 5000"
+        }
+      }
+    }
+  }
+}
